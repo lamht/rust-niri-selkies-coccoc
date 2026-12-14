@@ -7,6 +7,7 @@ services:
     shm_size: "2gb"
     ports:
       - "${SELKIES_PORT:-8080}:8080"
+    
     environment:
       HOME: /home/ubuntu
       SELKIES_WAYLAND: "true"
@@ -15,6 +16,9 @@ services:
       SELKIES_ENABLE_RESIZE: "true"
       SELKIES_AUTO_GPU: "${SELKIES_AUTO_GPU:-true}"
       SELKIES_ENABLE_HTTPS: "true"
+      SELKIES_ENABLE_BASIC_AUTH: "true"
+      SELKIES_BASIC_AUTH_USER: "lam"
+      SELKIES_BASIC_AUTH_PASSWORD: "${SELKIES_BASIC_AUTH_PASSWORD}"
     volumes:
       - niri-home:/home/ubuntu
       - "${DOWNLOADS_DIR:-./downloads}:/downloads"
