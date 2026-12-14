@@ -17,7 +17,7 @@ services:
       SELKIES_AUTO_GPU: "${SELKIES_AUTO_GPU:-true}"
       SELKIES_ENABLE_HTTPS: "true"
       SELKIES_ENABLE_BASIC_AUTH: "true"
-      SELKIES_BASIC_AUTH_USER: "lam"
+      SELKIES_BASIC_AUTH_USER: "web"
       SELKIES_BASIC_AUTH_PASSWORD: "${SELKIES_BASIC_AUTH_PASSWORD}"
     volumes:
       - niri-home:/home/ubuntu
