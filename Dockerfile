@@ -21,7 +21,8 @@ ENV PATH="/root/.cargo/bin:${PATH}"
 RUN git clone --depth 1 --branch "${NIRI_REF}" \
     https://github.com/niri-wm/niri.git /src
 WORKDIR /src
-RUN cargo build --release --locked --bin niri
+RUN cargo build --release --locked --bin niri \
+    && strip --strip-unneeded target/release/niri
 
 FROM ${SELKIES_BASE}
 USER root
@@ -39,16 +40,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 libfontconfig1 libfreetype6 \
     libwayland-cursor0 libwayland-egl1 libwayland-server0 \
     libx11-6 libxrender1 libxrandr2 libxcb1 \
-    && rm -rf /var/lib/apt/lists/*
-
-# Official Cốc Cốc Linux repository (Debian/Ubuntu package is experimental).
-RUN curl -fsSL https://browser-linux.coccoc.com/deb/public.gpg \
+    && curl -fsSL https://browser-linux.coccoc.com/deb/public.gpg \
       | gpg --dearmor --yes -o /usr/share/keyrings/coccoc-browser.gpg \
     && echo "deb [arch=any signed-by=/usr/share/keyrings/coccoc-browser.gpg] https://browser-linux.coccoc.com/deb/ stable main" \
       > /etc/apt/sources.list.d/coccoc-browser.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends coccoc-browser-stable \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get purge -y --auto-remove gnupg \
+    && apt-get clean \
+    && rm -f /etc/apt/sources.list.d/coccoc-browser.list \
+              /usr/share/keyrings/coccoc-browser.gpg \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb \
+              /var/cache/apt/archives/partial/*
 
 COPY --from=niri-builder /src/target/release/niri /usr/local/libexec/niri-real
 COPY niri/niri-selkies /usr/local/bin/niri-selkies
