@@ -1,0 +1,33 @@
+// Minimal Niri session for a browser-first remote desktop.
+// Niri is nested inside Selkies' headless Wayland capture compositor.
+
+input {
+    // iPad touch is delivered through the remote desktop input bridge.
+    // Niri supports touchscreen input; it does not currently provide
+    // native touchscreen gesture bindings.
+}
+
+layout {
+    gaps 8
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.50
+        proportion 0.66
+        proportion 0.80
+    }
+}
+
+prefer-no-csd
+
+spawn-at-startup "waybar"
+spawn-at-startup "coccoc-browser-stable" "--ozone-platform=wayland" "--no-sandbox" "--no-first-run" "--no-default-browser-check" "--start-maximized" "--user-data-dir=/home/ubuntu/.config/coccoc"
+
+binds {
+    Mod+Return { spawn "foot"; }
+    Mod+D { spawn "fuzzel"; }
+    Mod+E { spawn "thunar"; }
+    Mod+Q { close-window; }
+    Mod+M { maximize-column; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+E { quit; }
+}

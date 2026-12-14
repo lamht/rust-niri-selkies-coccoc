@@ -1,0 +1,4 @@
+#!/bin/sh
+# Selkies starts this as its nested Wayland compositor.
+# Niri detects WAYLAND_DISPLAY and opens in nested/windowed mode.
+exec /usr/local/libexec/niri-real --session "$@"

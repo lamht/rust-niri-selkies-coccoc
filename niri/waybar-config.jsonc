@@ -1,0 +1,12 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 8,
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["niri/window"],
+  "modules-right": ["cpu", "memory", "clock"],
+  "cpu": {"format": "CPU {usage}%"},
+  "memory": {"format": "RAM {percentage}%"},
+  "clock": {"format": "{:%Y-%m-%d %H:%M}"}
+}

@@ -1,0 +1,12 @@
+# Optional Intel/AMD VA-API GPU overlay.
+# Start with:
+# docker compose -f docker-compose.yml -f docker-compose.intel.yml up -d
+services:
+  rust-desktop:
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      SELKIES_AUTO_GPU: "intel"
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-105}"

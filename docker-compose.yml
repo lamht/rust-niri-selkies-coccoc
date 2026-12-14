@@ -1,0 +1,26 @@
+services:
+  rust-desktop:
+    image: ${GHCR_IMAGE:-ghcr.io/lamht/rust-niri-selkies-coccoc:latest}
+    pull_policy: always
+    container_name: rust-niri-selkies
+    restart: unless-stopped
+    shm_size: "2gb"
+    ports:
+      - "${SELKIES_PORT:-8082}:8080"
+    environment:
+      HOME: /home/ubuntu
+      SELKIES_WAYLAND: "true"
+      SELKIES_WAYLAND_COMPOSITOR: "niri-selkies"
+      SELKIES_DESKTOP: "false"
+      SELKIES_ENABLE_RESIZE: "true"
+      SELKIES_AUTO_GPU: "${SELKIES_AUTO_GPU:-true}"
+      SELKIES_ENABLE_HTTPS: "true"
+    volumes:
+      - niri-home:/home/ubuntu
+      - "${DOWNLOADS_DIR:-./downloads}:/downloads"
+    init: true
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  niri-home:
